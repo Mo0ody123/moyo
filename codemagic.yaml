@@ -7,6 +7,8 @@ workflows:
       flutter: stable
       xcode: latest
     scripts:
+      - name: Decode project archive
+        script: base64 --decode moyo_project.b64 > moyo_project.zip
       - name: Extract project archive
         script: unzip -q moyo_project.zip -d .
       - name: Resolve Flutter dependencies
