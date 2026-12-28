@@ -8,7 +8,14 @@ workflows:
       xcode: latest
     scripts:
       - name: Decode project archive
-        script: base64 --decode moyo_project.b64 > moyo_project.zip
+        script: |
+          python3 - <<'PY'
+          from base64 import b64decode
+          from pathlib import Path
+
+          encoded = b"".join(Path("moyo_project.b64").read_bytes().split())
+          Path("moyo_project.zip").write_bytes(b64decode(encoded, validate=True))
+          PY
       - name: Extract project archive
         script: unzip -q moyo_project.zip -d .
       - name: Resolve Flutter dependencies
